@@ -13,3 +13,11 @@ def test_window_forgets_a_drop_after_two_seconds():
 
 def test_empty_window_is_still():
     assert MotionWindow().push(1.0, None)["max_drop"] == 0.0
+
+
+def test_a_step_backward_drops_samples_from_the_future():
+    window = MotionWindow(2.0)
+    window.push(10.0, {"upright": 1.0, "drop": 3.0})
+    now = window.push(0.5, {"upright": 1.0, "drop": 0.0})
+    assert now["max_drop"] == 0.0
+    assert now["upright"] == 1.0

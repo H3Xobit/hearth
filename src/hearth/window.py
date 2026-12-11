@@ -17,7 +17,9 @@ class MotionWindow:
     def push(self, t: float, measure_now) -> dict:
         if measure_now is not None:
             self._rows.append((t, measure_now["upright"], measure_now["drop"]))
-        self._rows = [row for row in self._rows if t - row[0] <= self.seconds]
+        self._rows = [
+            row for row in self._rows if 0.0 <= (t - row[0]) <= self.seconds
+        ]
         if not self._rows:
             return {"max_drop": 0.0, "upright_loss": 0.0, "upright": 0.0}
         uprights = [row[1] for row in self._rows]
