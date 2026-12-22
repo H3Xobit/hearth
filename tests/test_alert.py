@@ -46,3 +46,13 @@ def test_session_message_only_when_the_state_changes():
     assert quiet["event"] is None
     assert quiet["message"] is None
     assert quiet["leader"] == "no_person"
+
+
+def test_empty_scores_leave_state_unchanged():
+    alert = Alert()
+    assert alert.update(1.0, []) is None
+    assert alert.state == "watching"
+    assert alert.update(2.0, fall_scores()) == "red_hold"
+    assert alert.update(3.0, []) is None
+    assert alert.state == "red_hold"
+    assert alert.since == 2.0
