@@ -19,6 +19,8 @@ class Alert:
 
     def update(self, t: float, scores: list[float]) -> str | None:
         """Return the message name when the state changes, else None."""
+        if not scores:
+            return None
         leader = max(range(len(scores)), key=scores.__getitem__)
         fall = leader == POSSIBLE_FALL and scores[POSSIBLE_FALL] >= FALL_SHARE
         recovered = leader in RECOVERED
